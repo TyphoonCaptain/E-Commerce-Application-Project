@@ -2,8 +2,8 @@ import 'dart:developer';
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/components/icon_cart_button.dart';
 import 'package:product_details_project/components/product_card_tile.dart';
+import 'package:product_details_project/models/vehicle_model.dart';
 import 'package:product_details_project/services/api_service.dart';
-import 'package:product_details_project/models/product_model.dart';
 import 'package:product_details_project/views/product_detail_screen.dart';
 
 class ProductScreen extends StatefulWidget {
@@ -16,14 +16,14 @@ class ProductScreen extends StatefulWidget {
 class _ProductScreenState extends State<ProductScreen> {
 
   ApiService apiService = ApiService();
-  List<Data> allProduct = [];
+  List<Data> allVehicle = [];
   bool isLoading = false;
   String errorMessage = "";
 
   Set<int> cartIds = {};
 
 
-  Future<void> loadProducts () async {
+  Future<void> loadVehicles () async {
     try {
       setState(() {
         isLoading = true;
@@ -34,12 +34,12 @@ class _ProductScreenState extends State<ProductScreen> {
       log("Ürünler başarılı bir şekilde getirildi");
 
       setState(() {
-        allProduct = allList.data ?? [];
+        allVehicle = allList.data ?? [];
       });
     } catch (e) {
-      log("Ürün getirme işlemi sırasında hata meydana geldi");
+      log("Verileri getirme işlemi sırasında hata meydana geldi");
       setState(() {
-        errorMessage = "Failed to load products";
+        errorMessage = "Failed to load vehicles";
       });
       
     }finally {
@@ -51,7 +51,7 @@ class _ProductScreenState extends State<ProductScreen> {
 
   @override
   void initState() {
-    loadProducts();
+    loadVehicles();
     super.initState();
   }
 
@@ -77,7 +77,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   ),
 
 
-                  IconCartButton(productList: allProduct, cartIds: cartIds),
+                  IconCartButton(modelList: allVehicle, cartIds: cartIds),
 
 
                 ],
@@ -124,7 +124,7 @@ class _ProductScreenState extends State<ProductScreen> {
                 child: RefreshIndicator(
                   onRefresh: () async{
                     setState(() {
-                      loadProducts();
+                      loadVehicles();
                     });
                   },
                   child: GridView.builder(
@@ -133,20 +133,20 @@ class _ProductScreenState extends State<ProductScreen> {
                       crossAxisSpacing: 10, 
                       mainAxisSpacing: 10,
                       childAspectRatio: 0.66),
-                    itemCount: allProduct.length,
+                    itemCount: allVehicle.length,
                     itemBuilder: (context, index) {
-                      final findProduct = allProduct[index];
+                      final findVehicle = allVehicle[index];
                   
                       return GestureDetector(
                         onTap: () {
                           Navigator.push(
                             context, 
                             MaterialPageRoute(
-                              builder: (context) => ProductDetailScreen(cartIds: cartIds, productList: allProduct, findProduct: findProduct),
+                              builder: (context) => ProductDetailScreen(cartIds: cartIds, vehicleList: allVehicle, findVehicle: findVehicle),
                             )
                           );
                         },
-                        child: ProductCardTile(findProduct: findProduct)); // Ürünlerin tasarım yapısı
+                        child: ProductCardTile(findVehicle: findVehicle)); // Ürünlerin tasarım yapısı
                     },
                   ),
                 ),

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/components/empty_card_box.dart';
 import 'package:product_details_project/components/mini_card.dart';
-import 'package:product_details_project/models/product_model.dart';
+import 'package:product_details_project/models/vehicle_model.dart';
 
 class CartScreen extends StatefulWidget {
-  final List<Data> allProduct;
+  final List<Data> allVehicles;
   final Set<int> cartIds;
 
-  const new({super.key, required this.allProduct, required this.cartIds});
+  const new({super.key, required this.allVehicles, required this.cartIds});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -19,7 +19,7 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final cartProducts = widget.allProduct.where((element) => widget.cartIds.contains(element.id)).toList();
+    final cartVehicles = widget.allVehicles.where((element) => widget.cartIds.contains(element.id)).toList();
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -37,20 +37,21 @@ class _CartScreenState extends State<CartScreen> {
 
 
               Expanded(
-                child: cartProducts.isEmpty ? 
+                child: cartVehicles.isEmpty ? 
 
                 EmptyCardBox()
 
                 : ListView.builder(
-                  itemCount: cartProducts.length,
+                  itemCount: cartVehicles.length,
                   itemBuilder: (context, index) {
-                   final item = cartProducts[index];
+                   final item = cartVehicles[index];
                 
                     return MiniCard(
-                      name: item.name!, 
+                      make: item.make!, 
                       imageURL: item.image!, 
+                      year: item.year!,
                       price: item.price!, 
-                      tagline: item.tagline!,
+                      model: item.model!,
                       onRemove: () {
                         setState(() {
                           widget.cartIds.remove(item.id);

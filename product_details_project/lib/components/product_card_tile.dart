@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:product_details_project/models/product_model.dart';
+import 'package:product_details_project/models/vehicle_model.dart';
 
 class ProductCardTile extends StatelessWidget {
-  final Data findProduct;
-  const new({super.key, required this.findProduct});
+  final Data findVehicle;
+  const new({super.key, required this.findVehicle});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class ProductCardTile extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadiusGeometry.vertical(top:Radius.circular(12)),
               child: Image.network(
-                findProduct.image.toString(),
+                findVehicle.image.toString(),
                 width: double.infinity,
                 fit: BoxFit.cover,
                 ),
@@ -40,24 +40,50 @@ class ProductCardTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(findProduct.name!, style: TextStyle(
+                Text(findVehicle.make!, style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold
                   )
                 ),
                 
-                Text(findProduct.tagline!, style: TextStyle(
+                Text(findVehicle.model!, style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w300,
                   fontStyle: FontStyle.italic,
                   overflow: TextOverflow.ellipsis
                   ),
                 ),
+                
+                SizedBox(width: 8,),
+                
+                Text("${findVehicle.year} Model", style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w300,
+                  fontStyle: FontStyle.italic
+                  ),
+                ),
 
-                Text(findProduct.price!, style: TextStyle(
-                  color:const Color.fromARGB(255, 9, 133, 190),
-                  fontWeight: FontWeight.w700
-                ),)
+                Row(
+                  children: [
+                    Text(findVehicle.price.toString(), style: TextStyle(
+                      color:const Color.fromARGB(255, 9, 133, 190),
+                      fontSize: 14, 
+                      fontWeight: FontWeight.w700
+                      ),
+                    ),
+
+                    SizedBox(width: 8,),
+                    
+                    Text(findVehicle.currency!, style: TextStyle(
+                      color: const Color.fromARGB(255, 9, 133, 190),
+                      fontSize: 14, 
+                      fontWeight: FontWeight.w700
+                    ),
+                ),
+                  ],
+                ),
+
+                
 
               ],
             ),

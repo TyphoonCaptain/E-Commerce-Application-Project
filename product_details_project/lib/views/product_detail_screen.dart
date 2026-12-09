@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/components/icon_cart_button.dart';
-import 'package:product_details_project/models/product_model.dart';
+import 'package:product_details_project/models/vehicle_model.dart';
 
 class ProductDetailScreen extends StatefulWidget {
-  final Data findProduct;
-  final List<Data> productList;
+  final Data findVehicle;
+  final List<Data> vehicleList;
   final Set<int> cartIds;
-  const new({super.key, required this.cartIds, required this.productList, required this.findProduct});
+  const new({super.key, required this.cartIds, required this.vehicleList, required this.findVehicle});
 
   @override
   State<ProductDetailScreen> createState() => _ProductDetailScreenState();
@@ -22,7 +22,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       appBar: AppBar(
         title: Text("Back"), 
         backgroundColor: Colors.white, 
-        actions: [IconCartButton(productList: widget.productList, cartIds: widget.cartIds),],
+        actions: [IconCartButton(modelList: widget.vehicleList, cartIds: widget.cartIds),],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -30,7 +30,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Image.network(
-                widget.findProduct.image.toString(),
+                widget.findVehicle.image.toString(),
                 width: double.infinity,
                 height: 350,
                 fit: BoxFit.cover,
@@ -41,14 +41,24 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.findProduct.name!, 
+                    Text(widget.findVehicle.make!, 
                       style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold,)
                     ),
                     
                     SizedBox(height: 4,),
                     
-                    Text(widget.findProduct.tagline!,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, fontStyle: FontStyle.italic,color: Colors.grey.shade700),
+                    Row(
+                      children: [
+                        Text(widget.findVehicle.model!,
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, fontStyle: FontStyle.italic,color: Colors.grey.shade700),
+                        ),
+
+                        SizedBox(width: 8,),
+
+                        Text(widget.findVehicle.year.toString(),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, fontStyle: FontStyle.italic,color: Colors.grey.shade700),
+                        ),
+                      ],
                     ),
           
                     SizedBox(height: 8,),
@@ -61,7 +71,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         
                     SizedBox(height: 4,),
         
-                    Text(widget.findProduct.description!,
+                    Text(widget.findVehicle.description!,
                     style: TextStyle(
                       fontSize: 16, 
                       fontWeight: FontWeight.normal,
@@ -76,11 +86,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       children: [
                         Row(
                           children: [
-                            Text(widget.findProduct.price!, style: TextStyle( color: Colors.green.shade700, fontSize: 18, fontWeight: FontWeight.w600)),
+                            Text(widget.findVehicle.price.toString(), style: TextStyle( color: Colors.green.shade700, fontSize: 18, fontWeight: FontWeight.w600)),
                             
                             SizedBox(width: 6,),
         
-                            Text(widget.findProduct.currency!, style: TextStyle( color: Colors.green.shade700, fontSize: 16, fontWeight: FontWeight.bold)),
+                            Text(widget.findVehicle.currency!, style: TextStyle( color: Colors.green.shade700, fontSize: 16, fontWeight: FontWeight.bold)),
                           ],
                         ),
 
@@ -91,7 +101,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             onPressed: () {
 
                               setState(() {
-                                widget.cartIds.add(widget.findProduct.id!);
+                                widget.cartIds.add(widget.findVehicle.id!);
                               });
 
                               ScaffoldMessenger.of(context).showSnackBar(

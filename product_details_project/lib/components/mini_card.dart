@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 class MiniCard extends StatelessWidget {
-  final String name;
-  final String tagline;
-  final String price;
+  final String make;
+  final String model;
+  final int year;
+  final int price;
   final String imageURL;
   final VoidCallback? onRemove;
   const new({
     super.key, 
-    required this.name,
-    required this.tagline,
+    required this.make,
+    required this.model,
+    required this.year,
     required this.price,
     required this.imageURL,
     this.onRemove
@@ -53,33 +55,50 @@ class MiniCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name,
+                      make,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontStyle: FontStyle.italic,
+                        fontSize: 14,
+                        color: Colors.grey,
+                      ),
+                    ),
+
+                    SizedBox(width: 8,),
+
+                    Text(
+                      model,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontStyle: FontStyle.italic,
                         fontSize: 12,
                         color: Colors.grey,
-                      ),
+                      )
                     ),
+                    
+                    SizedBox(width: 8,),
+                    
                     Text(
-                      tagline,
+                      year.toString(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontStyle: FontStyle.italic,
-                        fontSize: 13,
+                        fontSize: 12,
                         color: Colors.grey,
                       )
                     ),
+                    
                   ],
               )
             ),
             
             Text(
-              price,
+              "${price.toString()} €",
               style: TextStyle(
-                color: Colors.grey.shade700,
+                color: Colors.indigo.shade700,
                 fontSize: 14,
               ),
             ),
