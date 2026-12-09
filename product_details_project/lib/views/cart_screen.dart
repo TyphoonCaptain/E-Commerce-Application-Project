@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/components/empty_card_box.dart';
+import 'package:product_details_project/components/mini_card.dart';
 import 'package:product_details_project/models/product_model.dart';
 
 class CartScreen extends StatefulWidget {
@@ -37,13 +38,24 @@ class _CartScreenState extends State<CartScreen> {
 
               Expanded(
                 child: cartProducts.isEmpty ? 
+
                 EmptyCardBox()
+
                 : ListView.builder(
                   itemCount: cartProducts.length,
                   itemBuilder: (context, index) {
-                   // final item = cartProducts[index];
+                   final item = cartProducts[index];
                 
-                    return Scaffold();
+                    return MiniCard(
+                      name: item.name!, 
+                      imageURL: item.image!, 
+                      price: item.price!, 
+                      tagline: item.tagline!,
+                      onRemove: () {
+                        setState(() {
+                          widget.cartIds.remove(item.id);
+                        });
+                      },);
                 },),
               ),
               

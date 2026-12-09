@@ -1,6 +1,4 @@
 import 'dart:developer';
-
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/components/icon_cart_button.dart';
 import 'package:product_details_project/components/product_card_tile.dart';
