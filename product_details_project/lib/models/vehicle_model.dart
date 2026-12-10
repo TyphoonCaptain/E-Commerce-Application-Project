@@ -67,7 +67,8 @@ class Data {
   Map<String, dynamic>? specs;
 
   Data(
-      {this.id,
+      {
+      this.id,
       this.make,
       this.model,
       this.year,
@@ -104,6 +105,7 @@ class Data {
     }
     return data;
   }
+
 }
 
 

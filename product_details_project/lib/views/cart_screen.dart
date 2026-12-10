@@ -57,7 +57,8 @@ class _CartScreenState extends State<CartScreen> {
                           widget.cartIds.remove(item.id);
                         });
                       },);
-                },),
+                },)
+                
               ),
               
               ElevatedButton.icon(

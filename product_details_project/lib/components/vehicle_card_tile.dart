@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:product_details_project/models/vehicle_model.dart';
 
-class ProductCardTile extends StatelessWidget {
+class VehicleCardTile extends StatelessWidget {
   final Data findVehicle;
   const new({super.key, required this.findVehicle});
 
@@ -56,15 +56,19 @@ class ProductCardTile extends StatelessWidget {
                 
                 SizedBox(width: 8,),
                 
-                Text("${findVehicle.year} Model", style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w300,
-                  fontStyle: FontStyle.italic
-                  ),
-                ),
+                
 
                 Row(
                   children: [
+                    Expanded(
+                      child: Text("${findVehicle.year} Model", style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w300,
+                        fontStyle: FontStyle.italic
+                        ),
+                      ),
+                    ),
+
                     Text(findVehicle.price.toString(), style: TextStyle(
                       color:const Color.fromARGB(255, 9, 133, 190),
                       fontSize: 14, 
