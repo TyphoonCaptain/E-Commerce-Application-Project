@@ -91,7 +91,7 @@ class _ProductScreenState extends State<ProductScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Techno Store",
+                    "Carex Store",
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
